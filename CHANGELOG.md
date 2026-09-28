@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- CI: `actions/checkout` and `actions/setup-go` bumped to their current majors (`v4`→`v7`, `v5`→`v7`). No change to the Go toolchain matrix (`1.22`, `1.23`) or the `go 1.22` directive — this module has no external dependencies, so `go list -m -u all` and `go mod tidy` found nothing to update.
+
 ## v0.3.0 — 2026-07-12
 
 ### Added
