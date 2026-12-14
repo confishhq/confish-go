@@ -250,6 +250,23 @@ http.HandleFunc("/webhook", func(w http.ResponseWriter, r *http.Request) {
 
 It uses constant-time comparison and rejects timestamps older than 5 minutes by default. Override with `Options.Tolerance`, or pass `-1` to disable timestamp checking entirely. Always pass the **raw, unparsed body** — re-serializing parsed JSON breaks verification.
 
+## Limits
+
+The API enforces these limits. Going over one returns a `422`, surfaced as a `*confish.ValidationError`.
+
+| What | Limit |
+|---|---|
+| Log message | 1,000 characters |
+| Log context | 64 KB per entry, measured as JSON |
+| Log batch | 100 entries per request |
+| Action progress data | 16 KB per update, measured as JSON |
+| Action result | 64 KB, measured as JSON |
+| Action timeline | The 100 most recent progress updates are kept |
+| String config value | 255 characters |
+| Array config value | 500 items; string items up to 255 characters |
+
+Log batches are all-or-nothing: one entry over a limit rejects the whole batch, and the logging adapters drop a rejected batch rather than retry it. Keep very large payloads, such as multi-megabyte dumps, out of log context.
+
 ## Errors
 
 Failed responses are returned as typed errors compatible with `errors.As`:
